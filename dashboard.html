@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Explorer - Search</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234ECDC4'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23FF6B6B'%3E🍴%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        <div class="logo">
+            <a href="index.html"><i class="fas fa-utensils"></i> Recipe Explorer</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html" class="active">Search</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="shopping.html">Shopping List</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <button id="fontsize-toggle" class="btn-icon" title="Toggle Text Size"><i class="fas fa-text-height"></i></button>
+            <button id="accessibility-toggle" class="btn-icon" title="High Contrast Mode"><i class="fas fa-adjust"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <h1 style="text-align: center; margin-bottom: 1.5rem;">Find Your Next Meal</h1>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search by name or ingredients (chicken, rice, garlic)">
+            <button id="search-btn" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+        </div>
+
+        <div class="filters">
+            <select id="category-filter">
+                <option value="">All Categories</option>
+                <!-- Populated by JS -->
+            </select>
+            <select id="area-filter">
+                <option value="">All Areas</option>
+                <!-- Populated by JS -->
+            </select>
+            <select id="sort-filter">
+                <option value="default">Sort By...</option>
+                <option value="asc">Name (A-Z)</option>
+                <option value="desc">Name (Z-A)</option>
+                <option value="newest">Newest (ID)</option>
+            </select>
+            <button id="random-btn-dashboard" class="btn btn-secondary">Random Recipe</button>
+        </div>
+
+        <div id="results-container" class="recipe-grid">
+            <!-- Recipe cards will be injected here -->
+            <div style="grid-column: 1/-1; text-align: center; color: #666; padding: 2rem;">
+                <i class="fas fa-utensils" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem; display: block;"></i>
+                <p>Search for recipes by name or ingredients, or use the filters above to explore.</p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Tip: Use commas to search multiple ingredients (e.g., chicken, garlic)</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year">2025</span> Recipe Explorer. Powered by <a href="https://www.themealdb.com/" target="_blank" style="color: var(--primary-color);">TheMealDB</a>.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/recipes.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

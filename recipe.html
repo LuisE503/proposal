@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Explorer - Recipe Details</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234ECDC4'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23FF6B6B'%3E🍴%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        <div class="logo">
+            <a href="index.html"><i class="fas fa-utensils"></i> Recipe Explorer</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Search</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="shopping.html">Shopping List</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <button id="fontsize-toggle" class="btn-icon" title="Toggle Text Size"><i class="fas fa-text-height"></i></button>
+            <button id="accessibility-toggle" class="btn-icon" title="High Contrast Mode"><i class="fas fa-adjust"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <div id="recipe-detail-container" class="recipe-detail">
+            <!-- Content injected by JS -->
+            <p>Loading...</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year">2025</span> Recipe Explorer. Powered by <a href="https://www.themealdb.com/" target="_blank" style="color: var(--primary-color);">TheMealDB</a>.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/shopping.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Simple inline script to load recipe details on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const recipeId = urlParams.get('id');
+            if (recipeId) {
+                loadRecipeDetails(recipeId);
+            } else {
+                document.getElementById('recipe-detail-container').innerHTML = '<p>No recipe specified.</p>';
+            }
+        });
+
+        async function loadRecipeDetails(id) {
+            const container = document.getElementById('recipe-detail-container');
+            try {
+                const recipe = await API.getRecipeById(id);
+                if (!recipe) {
+                    container.innerHTML = '<p>Recipe not found.</p>';
+                    return;
+                }
+                
+                const isFav = Favorites.isFavorite(recipe.idMeal);
+                const favIconClass = isFav ? 'fas' : 'far';
+                const favBtnText = isFav ? 'Remove from Favorites' : 'Add to Favorites';
+
+                // Format ingredients
+                let ingredientsHtml = '';
+                for (let i = 1; i <= 20; i++) {
+                    const ingredient = recipe[`strIngredient${i}`];
+                    const measure = recipe[`strMeasure${i}`];
+                    if (ingredient && ingredient.trim() !== '') {
+                        ingredientsHtml += `
+                            <li>
+                                <input type="checkbox" class="ingredient-check" value="${ingredient}" data-measure="${measure}">
+                                <span>${measure} ${ingredient}</span>
+                            </li>
+                        `;
+                    }
+                }
+
+                // Format instructions
+                const instructionsList = recipe.strInstructions
+                    .split(/\r\n|\n/)
+                    .filter(line => line.trim() !== '')
+                    .map(line => `<li>${line}</li>`)
+                    .join('');
+
+                // YouTube Embed
+                let youtubeEmbed = '';
+                if (recipe.strYoutube) {
+                    const videoId = recipe.strYoutube.split('v=')[1];
+                    if (videoId) {
+                        const embedUrl = `https://www.youtube.com/embed/${videoId.split('&')[0]}`;
+                        youtubeEmbed = `
+                            <div class="video-container" style="margin-top: 2rem; position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+                                <iframe src="${embedUrl}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen></iframe>
+                            </div>
+                        `;
+                    }
+                }
+
+                container.innerHTML = `
+                    <div class="recipe-header">
+                        <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                        <div class="recipe-info">
+                            <h1>${recipe.strMeal}</h1>
+                            <p><strong>Category:</strong> ${recipe.strCategory} | <strong>Area:</strong> ${recipe.strArea}</p>
+                            <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                                <button id="fav-btn" class="btn btn-outline" onclick="toggleFavoriteDetail('${recipe.idMeal}')">
+                                    <i class="${favIconClass} fa-heart"></i> ${favBtnText}
+                                </button>
+                                <button id="add-shopping-btn" class="btn btn-primary">Add Selected to Shopping List</button>
+                            </div>
+                            ${recipe.strSource ? `<p style="margin-top: 1rem;"><a href="${recipe.strSource}" target="_blank" style="color: var(--primary-color);">View Original Source</a></p>` : ''}
+                        </div>
+                    </div>
+                    <div class="recipe-content">
+                        <h2>Ingredients</h2>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <p style="font-size: 0.9rem; color: #666;">Select ingredients to add to your shopping list.</p>
+                            <label style="font-size: 0.85rem; cursor: pointer; color: var(--secondary-color);">
+                                <input type="checkbox" id="select-all-ingredients" style="margin-right: 0.3rem;">
+                                Select All
+                            </label>
+                        </div>
+                        <ul class="ingredients-list">
+                            ${ingredientsHtml}
+                        </ul>
+                        <h2>Instructions</h2>
+                        <div class="instructions">
+                            <ol style="padding-left: 1.5rem; line-height: 1.8;">
+                                ${instructionsList}
+                            </ol>
+                        </div>
+                        ${youtubeEmbed}
+                    </div>
+                `;
+
+                // Select all ingredients checkbox
+                document.getElementById('select-all-ingredients').addEventListener('change', (e) => {
+                    const allCheckboxes = document.querySelectorAll('.ingredient-check');
+                    allCheckboxes.forEach(cb => cb.checked = e.target.checked);
+                });
+
+                // Event listeners for the new buttons
+                document.getElementById('add-shopping-btn').addEventListener('click', () => {
+                    const checkboxes = document.querySelectorAll('.ingredient-check:checked');
+                    const items = Array.from(checkboxes).map(cb => ({
+                        item: cb.value,
+                        quantity: cb.dataset.measure,
+                        sourceRecipe: recipe.strMeal
+                    }));
+                    
+                    if (items.length === 0) {
+                        Utils.showMessage('Please select at least one ingredient.', 'error');
+                        return;
+                    }
+                    
+                    ShoppingList.addItems(items);
+                    Utils.showMessage(`${items.length} item${items.length > 1 ? 's' : ''} added to shopping list!`, 'success');
+                    
+                    // uncheck boxes after adding
+                    checkboxes.forEach(cb => cb.checked = false);
+                });
+
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = '<p>Error loading recipe details.</p>';
+            }
+        }
+
+        async function toggleFavoriteDetail(id) {
+            const recipe = await API.getRecipeById(id); // Re-fetch or pass object if optimized
+            if (Favorites.isFavorite(id)) {
+                Favorites.removeFavorite(id);
+            } else {
+                Favorites.addFavorite(recipe);
+            }
+            // Update button state without full reload to keep toast visible
+            const isFav = Favorites.isFavorite(id);
+            const btn = document.getElementById('fav-btn');
+            const favIconClass = isFav ? 'fas' : 'far';
+            const favBtnText = isFav ? 'Remove from Favorites' : 'Add to Favorites';
+            btn.innerHTML = `<i class="${favIconClass} fa-heart"></i> ${favBtnText}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Explorer - Home</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234ECDC4'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23FF6B6B'%3E🍴%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        <div class="logo">
+            <a href="index.html"><i class="fas fa-utensils"></i> Recipe Explorer</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Search</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="shopping.html">Shopping List</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <button id="fontsize-toggle" class="btn-icon" title="Toggle Text Size"><i class="fas fa-text-height"></i></button>
+            <button id="accessibility-toggle" class="btn-icon" title="High Contrast Mode"><i class="fas fa-adjust"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-overlay">
+                <div class="hero-content">
+                    <h1>Unlock Your Inner Chef</h1>
+                    <p>Turn the ingredients you have into meals you'll love. Discover recipes, build shopping lists, and save your favorites.</p>
+                    
+                    <div class="search-container home-search">
+                        <input type="text" id="home-search-input" placeholder="What's in your kitchen? (e.g. chicken, rice)">
+                        <button id="home-search-btn" class="btn btn-primary"><i class="fas fa-search"></i> Find Recipes</button>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <button id="random-recipe-btn" class="btn btn-secondary"><i class="fas fa-dice"></i> Surprise Me</button>
+                        <a href="dashboard.html" class="btn btn-outline-light">Browse All</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-search"></i></div>
+                <h3>Smart Search</h3>
+                <p>Find recipes by name or filter by the ingredients you already have at home.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-heart"></i></div>
+                <h3>Save Favorites</h3>
+                <p>Build your personal cookbook by saving recipes you love for quick access.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-list-check"></i></div>
+                <h3>Shopping List</h3>
+                <p>Select ingredients from any recipe and add them to your shopping list instantly.</p>
+            </div>
+        </section>
+
+        <section class="trending-section">
+            <h2>Daily Inspiration</h2>
+            <p class="section-subtitle">Check out these random picks just for you</p>
+            <div id="trending-container" class="recipe-grid">
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading inspiration...</div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <h2>Explore by Category</h2>
+            <div class="filters" style="justify-content: center; margin-top: 1rem;">
+                <button class="btn btn-outline category-btn" data-category="Breakfast">Breakfast</button>
+                <button class="btn btn-outline category-btn" data-category="Vegetarian">Vegetarian</button>
+                <button class="btn btn-outline category-btn" data-category="Dessert">Dessert</button>
+                <button class="btn btn-outline category-btn" data-category="Pasta">Pasta</button>
+                <button class="btn btn-outline category-btn" data-category="Seafood">Seafood</button>
+                <button class="btn btn-outline category-btn" data-category="Chicken">Chicken</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year">2025</span> Recipe Explorer. Powered by <a href="https://www.themealdb.com/" target="_blank" style="color: var(--primary-color);">TheMealDB</a>.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

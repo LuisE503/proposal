@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Explorer - Favorites</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234ECDC4'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23FF6B6B'%3E🍴%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        <div class="logo">
+            <a href="index.html"><i class="fas fa-utensils"></i> Recipe Explorer</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Search</a></li>
+                <li><a href="favorites.html" class="active">Favorites</a></li>
+                <li><a href="shopping.html">Shopping List</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <button id="fontsize-toggle" class="btn-icon" title="Toggle Text Size"><i class="fas fa-text-height"></i></button>
+            <button id="accessibility-toggle" class="btn-icon" title="High Contrast Mode"><i class="fas fa-adjust"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <h1>My Favorite Recipes</h1>
+        <div id="favorites-container" class="recipe-grid">
+            <!-- Favorites injected here -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year">2025</span> Recipe Explorer. Powered by <a href="https://www.themealdb.com/" target="_blank" style="color: var(--primary-color);">TheMealDB</a>.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('favorites-container');
+            const favorites = Favorites.getFavorites();
+
+            if (favorites.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-heart" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem; display: block;"></i>
+                        <p>You haven't saved any recipes yet.</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;"><a href="dashboard.html" style="color: var(--primary-color);">Start exploring</a> and click the heart icon to save your favorites!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = favorites.map(recipe => `
+                <div class="recipe-card">
+                    <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                    <div class="recipe-card-content">
+                        <h3>${recipe.strMeal}</h3>
+                        <div class="recipe-tags">
+                            <span>${recipe.strCategory}</span> • <span>${recipe.strArea}</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="recipe.html?id=${recipe.idMeal}" class="btn btn-primary">View</a>
+                            <button class="btn-icon active" onclick="removeFav('${recipe.idMeal}')" title="Remove from Favorites">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        function removeFav(id) {
+            if(confirm('Remove this recipe from favorites?')) {
+                Favorites.removeFavorite(id);
+                // remove card with animation instead of reloading
+                const container = document.getElementById('favorites-container');
+                const cards = container.querySelectorAll('.recipe-card');
+                cards.forEach(card => {
+                    if (card.querySelector(`button[onclick="removeFav('${id}')"]`)) {
+                        card.style.transition = 'opacity 0.3s, transform 0.3s';
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            card.remove();
+                            // check if empty after removal
+                            if (Favorites.getFavorites().length === 0) {
+                                container.innerHTML = `
+                                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                                        <i class="fas fa-heart" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem; display: block;"></i>
+                                        <p>You haven't saved any recipes yet.</p>
+                                        <p style="font-size: 0.9rem; margin-top: 0.5rem;"><a href="dashboard.html" style="color: var(--primary-color);">Start exploring</a> and click the heart icon to save your favorites!</p>
+                                    </div>
+                                `;
+                            }
+                        }, 300);
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

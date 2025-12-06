@@ -1,0 +1,55 @@
+{
+  "sampleRecipes": [
+    {
+      "idMeal": "52772",
+      "strMeal": "Teriyaki Chicken Casserole",
+      "strCategory": "Chicken",
+      "strArea": "Japanese",
+      "strInstructions": "Preheat oven to 350 F. Spray a 9x13-inch baking dish with cooking spray. Combine soy sauce, 1/2 cup water, brown sugar, ginger and garlic in a small saucepan and cover. Bring to a boil over medium heat. Remove lid and cook for one minute once boiling. Meanwhile, stir together the corn starch and 2 tablespoons of water in a separate dish until smooth. Once sauce is boiling, add mixture to the saucepan and stir to combine. Cook until the sauce starts to thicken then remove from heat. Place the chicken breasts in the prepared dish. Pour one cup of the sauce over top of chicken. Place chicken in oven and bake 35 minutes or until cooked through. Remove from oven and shred chicken using two forks. Add the remaining sauce and toss to coat. Pour over rice and enjoy.",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+      "strYoutube": "https://www.youtube.com/watch?v=4aZr5hZXP_s",
+      "strSource": "https://www.ثexample.com/teriyaki-recipe",
+      "strIngredient1": "soy sauce",
+      "strIngredient2": "water",
+      "strIngredient3": "brown sugar",
+      "strMeasure1": "3/4 cup",
+      "strMeasure2": "1/2 cup",
+      "strMeasure3": "1/4 cup"
+    },
+    {
+      "idMeal": "52771",
+      "strMeal": "Spicy Arrabiata Penne",
+      "strCategory": "Vegetarian",
+      "strArea": "Italian",
+      "strInstructions": "Bring a large pot of water to a boil. Add kosher salt to the boiling water, then add the pasta. Cook according to package instructions. Meanwhile, heat olive oil in a large skillet over medium heat. Add garlic and red pepper flakes, cook until fragrant. Add tomato sauce, salt and pepper. Simmer for 10 minutes. Drain pasta and add to the sauce. Toss to combine and serve with fresh basil and parmesan.",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+      "strYoutube": "https://www.youtube.com/watch?v=1IszT_guI08",
+      "strSource": "",
+      "strIngredient1": "penne rigate",
+      "strIngredient2": "olive oil",
+      "strIngredient3": "garlic",
+      "strMeasure1": "1 pound",
+      "strMeasure2": "1/4 cup",
+      "strMeasure3": "3 cloves"
+    }
+  ],
+  "favorites": [
+    {
+      "idMeal": "52772",
+      "strMeal": "Teriyaki Chicken Casserole",
+      "strCategory": "Chicken",
+      "strArea": "Japanese",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+      "savedAt": "2025-12-01T12:00:00Z"
+    }
+  ],
+  "shoppingList": [
+    {"item": "Chicken breast", "quantity": "500g", "sourceRecipe": "Teriyaki Chicken Casserole", "checked": false},
+    {"item": "Soy sauce", "quantity": "3/4 cup", "sourceRecipe": "Teriyaki Chicken Casserole", "checked": false},
+    {"item": "Brown sugar", "quantity": "1/4 cup", "sourceRecipe": "Teriyaki Chicken Casserole", "checked": true}
+  ],
+  "userPreferences": {
+    "highContrast": false,
+    "largeText": false
+  }
+}
